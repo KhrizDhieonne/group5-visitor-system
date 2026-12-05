@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 class Database {
     private string $db_server = "localhost";
-    private string $db_name = "";
+    private string $db_name = "visitor_management";
     private string $username = "root";
     private string $password = "";
 
