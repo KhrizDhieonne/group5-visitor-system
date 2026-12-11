@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Dashboard - Group 5 Visitor System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Gate log</h1>
+    <span id="clock"></span>
+  </header>
+
+  <main>
+    <div id="alert" role="alert" hidden></div>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="filters">
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+      <label>Status
+        <select id="status">
+          <option value="">All</option>
+          <option value="active">Inside now</option>
+          <option value="completed">Timed out</option>
+          <option value="lost">Pass lost</option>
+        </select>
+      </label>
+      <button id="apply">Apply</button>
+      <button id="today" class="ghost">Today</button>
+      <span class="spacer"></span>
+      <button id="csv" class="ghost">Export CSV</button>
+      <button id="print" class="ghost">Print report</button>
+    </section>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Visitor</th><th>ID</th><th>Department</th><th>Pass</th><th>Time in</th><th>Time out</th><th>Status</th><th class="noprint"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>No entries match these filters.</p>
+    </div>
+
+    <section id="summary" class="summary"></section>
+  </main>
+
+  <dialog id="outDialog">
+    <form method="dialog" id="outForm">
+      <h2>Record time-out</h2>
+      <p id="outWho"></p>
+      <label class="check"><input type="checkbox" id="passReturned" checked> Temporary pass returned</label>
+      <p class="hint">Unchecking marks the pass as lost.</p>
+      <div class="actions">
+        <button value="cancel" class="ghost">Cancel</button>
+        <button id="confirmOut" value="ok">Confirm time-out</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
