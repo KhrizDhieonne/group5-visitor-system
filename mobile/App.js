@@ -1,14 +1,19 @@
-// mobile/App.js
 import React from "react";
 import { SafeAreaView, StatusBar, StyleSheet } from "react-native";
 import WalkInScreen from "./src/screens/WalkInScreen";
 
 export default function App() {
   return (
-    <SafeAreaView style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="#14213D" />
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
       <WalkInScreen />
     </SafeAreaView>
   );
 }
-const styles = StyleSheet.create({ root: { flex: 1, backgroundColor: "#14213D" } });
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f8fafc",
+  },
+});
