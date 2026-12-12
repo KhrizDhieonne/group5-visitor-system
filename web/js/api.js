@@ -1,8 +1,7 @@
-// web/js/api.js - set MOCK=false once your groupmate's PHP/MySQL is running.
-// Live mode also needs api/logs.php (not in the repo yet) returning {logs:[...]} - see shapes in seed().
+// web/js/api.js - set MOCK=false once the PHP/MySQL backend is running.
 const API = (() => {
-  const MOCK = true;
-  const BASE = 'http://localhost/group5-visitor-system/api';
+  const MOCK = false;
+  const BASE = 'http://localhost/group5-visitor-system/api'; // change to your groupmate's folder
   const K = 'g5_mock';
   const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
   const fresh = () => ({ n: 1, passes: Array.from({ length: 10 }, (_, i) => ({ pass_id: i + 1, pass_code: 'P-' + String(i + 1).padStart(3, '0'), status: 'available' })), logs: [] });
@@ -19,14 +18,14 @@ const API = (() => {
 
   return {
     MOCK,
-    async getPasses(status) { // GET passes.php?status=
+    async getPasses(status) {
       if (!MOCK) return (await http('passes.php' + (status ? '?status=' + status : ''))).passes;
       return load().passes.filter(p => !status || p.status === status);
     },
-    async getLogs() { // GET logs.php (assumed)
+    async getLogs() {
       return MOCK ? load().logs : (await http('logs.php')).logs;
     },
-    async timeOut({ log_id, pass_returned }) { // POST time_out.php
+    async timeOut({ log_id, pass_returned }) {
       if (!MOCK) return post('time_out.php', { log_id, pass_returned });
       const s = load(), l = s.logs.find(x => x.log_id === log_id);
       if (!l) throw new Error('Log record not found');
@@ -35,7 +34,7 @@ const API = (() => {
       s.passes.find(p => p.pass_id === l.pass_id).status = pass_returned ? 'available' : 'lost';
       save(s); return { message: 'Time-out recorded successfully' };
     },
-    seed() { // mock only
+    seed() {
       const s = load(), names = ['Ana Reyes', 'Ben Cruz', 'Carla Lim'], deps = ['Registrar', 'HR', 'IT Office'];
       names.forEach((n, i) => {
         const p = s.passes.find(x => x.status === 'available'); if (!p) return;

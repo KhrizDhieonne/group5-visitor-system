@@ -62,7 +62,7 @@ try{
     echo json_encode(["message" => "Time-out recorded successfully"]);
 
 }catch(Exception $e){
-    $pdo-rollback();
+    $pdo->rollBack();
     http_response_code(500);
     echo json_encode(["error" => "Time-out failed: " . $e->getMessage()]);
 }

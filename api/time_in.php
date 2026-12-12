@@ -11,6 +11,21 @@ if (empty($data['visitor_id']) || empty($data['pass_id']) || empty($data['guard_
 
 $pdo = (new Database())->getConnection();
 
+$dup = $pdo->prepare("
+    SELECT 1 FROM entry_exit_logs l
+    INNER JOIN visitors v ON v.visitor_id = l.visitor_id
+    WHERE l.time_out IS NULL
+      AND v.id_number = (SELECT id_number FROM visitors WHERE visitor_id = :vid)
+      AND l.visitor_id <> :vid2
+    LIMIT 1
+");
+$dup->execute([':vid' => $data['visitor_id'], ':vid2' => $data['visitor_id']]);
+if ($dup->fetch()) {
+    http_response_code(409);
+    echo json_encode(["error" => "Duplicate: this ID is already checked in."]);
+    exit();
+}
+
 try {
     $pdo->beginTransaction();
 

@@ -18,6 +18,13 @@ foreach ($required as $field) {
     }
 }
 
+require_once 'validate.php';
+if ($err = validateVisitor($data)) {
+    http_response_code(422);
+    echo json_encode(["error" => $err]);
+    exit();
+}
+
 $pdo = (new Database())->getConnection();
 
 try {

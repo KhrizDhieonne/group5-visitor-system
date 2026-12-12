@@ -1,10 +1,9 @@
-// web/js/validation.js - rules mirror api/*.php fields. Mobile copy: mobile/src/validation.js
+// web/js/validation.js - rules mirror api/*.php fields
 const V = (() => {
   const ID_TYPES = ['Driver License', 'Passport', 'UMID', 'National ID', 'Voter ID', 'Other'];
   const DEPARTMENTS = ['Registrar', 'Accounting', 'Admissions', 'HR', 'IT Office', 'Clinic'];
   const clean = s => String(s ?? '').trim().replace(/\s+/g, ' ');
 
-  // visitor(): register_visitor.php + time_in.php fields. activeLogs = logs with time_out === null
   function visitor(d, activeLogs = []) {
     const e = {};
     const c = {
@@ -36,7 +35,6 @@ const V = (() => {
     return { ok: !Object.keys(e).length, errors: e, clean: c };
   }
 
-  // timeOut(): time_out.php needs log_id; pass_returned defaults to 1
   function timeOut(d) {
     if (!d.log_id) return { ok: false, error: 'log_id is required.' };
     return { ok: true, clean: { log_id: Number(d.log_id), pass_returned: d.pass_returned === 0 || d.pass_returned === false ? 0 : 1 } };
