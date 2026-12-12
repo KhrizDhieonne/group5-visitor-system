@@ -1,6 +1,6 @@
 // web/js/api.js - set MOCK=false once the PHP/MySQL backend is running.
 const API = (() => {
-  const MOCK = false;
+  const MOCK = true;
   const BASE = 'http://localhost/group5-visitor-system/api'; // change to your groupmate's folder
   const K = 'g5_mock';
   const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
