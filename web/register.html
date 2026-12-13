@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a visit</title><link rel="stylesheet" href="css/style.css">
+<style>
+ main{max-width:640px;margin:0 auto}
+ form{display:grid;gap:12px}
+ .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ @media(max-width:560px){.row{grid-template-columns:1fr}}
+ label{display:grid;gap:4px;font-weight:600}
+ input,select,textarea{font:inherit;width:100%;box-sizing:border-box}
+ .fe{color:#c0392b;font-weight:400;font-size:.85rem;min-height:1em}
+ .bad{border-color:#c0392b}
+ #pass{text-align:center}#qr{display:inline-block;background:#fff;padding:12px;border-radius:8px}
+ #qr img,#qr canvas{display:block}
+ code{word-break:break-all}
+ .tabs{display:flex;gap:8px;margin-bottom:12px}button.off{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+ [hidden]{display:none!important}
+</style></head>
+<body><main>
+<h1>Book a visit</h1>
+<div class="tabs noprint"><button id="tabNew">New appointment</button><button id="tabCode" class="off">I have a QR code</button></div>
+
+<form id="f" novalidate>
+  <label>Full name <input id="full_name" autocomplete="name"><span class="fe" data-for="full_name"></span></label>
+  <div class="row">
+    <label>Mobile number <input id="contact_number" inputmode="tel" placeholder="09XXXXXXXXX"><span class="fe" data-for="contact_number"></span></label>
+    <label>Vehicle plate (optional) <input id="vehicle_plate" placeholder="ABC 1234"><span class="fe" data-for="vehicle_plate"></span></label>
+  </div>
+  <div class="row">
+    <label>ID type <select id="id_type"></select><span class="fe" data-for="id_type"></span></label>
+    <label>ID number <input id="id_number"><span class="fe" data-for="id_number"></span></label>
+  </div>
+  <div class="row">
+    <label>Department to visit <select id="host_department"></select><span class="fe" data-for="host_department"></span></label>
+    <label>Date and time <input id="scheduled_date" type="datetime-local"><span class="fe" data-for="scheduled_date"></span></label>
+  </div>
+  <label>Purpose of visit <textarea id="purpose" rows="3"></textarea><span class="fe" data-for="purpose"></span></label>
+  <button id="go">Book appointment</button>
+  <div id="msg" role="alert"></div>
+</form>
+
+<section id="lookup" hidden>
+  <form id="lf" novalidate>
+    <label>Paste or type your QR code value <input id="code" autocomplete="off" placeholder="32-character code"><span class="fe" data-for="code"></span></label>
+    <button>Show my pass</button>
+  </form>
+</section>
+
+<section id="pass" class="card" hidden>
+  <h2 id="pName"></h2>
+  <p id="pInfo"></p>
+  <div id="qr"></div>
+  <p>Show this QR code at the gate.<br><small>Code: <code id="pCode"></code></small></p>
+  <div class="noprint"><button id="print">Print / save pass</button> <button id="again" class="off">Book another</button></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/register.js"></script>
+</body></html>
