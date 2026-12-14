@@ -3,11 +3,29 @@ import { SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, Switch, Vi
 import V from './src/validation';
 import { API } from './src/api';
 import ActiveScreen from './ActiveScreen';
+import ScanScreen from './ScanScreen';
 
 const empty = { full_name: '', contact_number: '', id_type: '', id_number: '', vehicle_plate: '', host_department: '', purpose: '', pass_id: null, personal_id_surrendered: true };
 
 const Chip = ({ label, on, onPress }) => (
   <TouchableOpacity onPress={onPress} style={[s.chip, on && s.chipOn]}><Text style={on ? s.chipTxtOn : s.chipTxt}>{label}</Text></TouchableOpacity>
+);
+
+// Defined OUTSIDE the screen so the keyboard stays open while typing
+const Field = ({ label, error, ...p }) => (
+  <View style={s.field}>
+    <Text style={s.lbl}>{label}</Text>
+    <TextInput style={[s.in, error && s.inBad]} {...p} />
+    {error ? <Text style={s.err}>{error}</Text> : null}
+  </View>
+);
+
+const Tab = ({ id, label, tab, setTab }) => (
+  <TouchableOpacity
+    style={{ flex: 1, padding: 14, alignItems: 'center', backgroundColor: tab === id ? '#7B1E2B' : '#FFF1BF', borderTopWidth: 4, borderTopColor: tab === id ? '#FFC72C' : 'transparent' }}
+    onPress={() => setTab(id)}>
+    <Text style={{ color: tab === id ? '#fff' : '#7B1E2B', fontWeight: '700' }}>{label}</Text>
+  </TouchableOpacity>
 );
 
 function RegisterScreen() {
@@ -33,31 +51,23 @@ function RegisterScreen() {
     setBusy(false); refresh();
   }
 
-  const Field = ({ k, label, ...p }) => (
-    <View style={s.field}>
-      <Text style={s.lbl}>{label}</Text>
-      <TextInput style={[s.in, err[k] && s.inBad]} value={f[k]} onChangeText={t => set(k, t)} {...p} />
-      {err[k] ? <Text style={s.err}>{err[k]}</Text> : null}
-    </View>
-  );
-
   return (
     <SafeAreaView style={s.root}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
           <Text style={s.h1}>Walk-In Registration{API.MOCK ? ' (mock)' : ''}</Text>
           {banner && <Text style={[s.banner, banner.bad ? s.bad : s.ok]}>{banner.t}</Text>}
-          <Field k="full_name" label="Full name *" autoCapitalize="words" />
-          <Field k="contact_number" label="Contact number *" keyboardType="phone-pad" placeholder="09XXXXXXXXX" />
+          <Field label="Full name *" value={f.full_name} onChangeText={t => set('full_name', t)} error={err.full_name} autoCapitalize="words" />
+          <Field label="Contact number *" value={f.contact_number} onChangeText={t => set('contact_number', t)} error={err.contact_number} keyboardType="phone-pad" placeholder="09XXXXXXXXX" />
           <Text style={s.lbl}>ID type *</Text>
           <View style={s.row}>{V.ID_TYPES.map(t => <Chip key={t} label={t} on={f.id_type === t} onPress={() => set('id_type', t)} />)}</View>
           {err.id_type ? <Text style={s.err}>{err.id_type}</Text> : null}
-          <Field k="id_number" label="ID number *" autoCapitalize="characters" />
-          <Field k="vehicle_plate" label="Vehicle plate (optional)" autoCapitalize="characters" />
+          <Field label="ID number *" value={f.id_number} onChangeText={t => set('id_number', t)} error={err.id_number} autoCapitalize="characters" />
+          <Field label="Vehicle plate (optional)" value={f.vehicle_plate} onChangeText={t => set('vehicle_plate', t)} error={err.vehicle_plate} autoCapitalize="characters" />
           <Text style={s.lbl}>Host department *</Text>
           <View style={s.row}>{V.DEPARTMENTS.map(t => <Chip key={t} label={t} on={f.host_department === t} onPress={() => set('host_department', t)} />)}</View>
           {err.host_department ? <Text style={s.err}>{err.host_department}</Text> : null}
-          <Field k="purpose" label="Purpose *" />
+          <Field label="Purpose *" value={f.purpose} onChangeText={t => set('purpose', t)} error={err.purpose} />
           <Text style={s.lbl}>Temporary pass *</Text>
           <View style={s.row}>
             {passes.length ? passes.map(p => <Chip key={p.pass_id} label={p.pass_code} on={f.pass_id === p.pass_id} onPress={() => set('pass_id', p.pass_id)} />) : <Text>No passes available.</Text>}
@@ -77,29 +87,29 @@ function RegisterScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#f6f7f9' }, body: { padding: 16, paddingTop: 40 },
-  h1: { fontSize: 22, fontWeight: '700', marginBottom: 12 },
-  field: { marginBottom: 10 }, lbl: { fontWeight: '600', marginTop: 8, marginBottom: 4 },
-  in: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#ccd', borderRadius: 8, padding: 10 },
+  root: { flex: 1, backgroundColor: '#FFFBF0' }, body: { padding: 16, paddingTop: 40 },
+  h1: { fontSize: 22, fontWeight: '700', marginBottom: 12, color: '#7B1E2B' },
+  field: { marginBottom: 10 }, lbl: { fontWeight: '600', marginTop: 8, marginBottom: 4, color: '#2A1B1B' },
+  in: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#D9C9A3', borderRadius: 8, padding: 10 },
   inBad: { borderColor: '#c0392b' }, err: { color: '#c0392b', marginTop: 2 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { borderWidth: 1, borderColor: '#99a', borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: '#fff' },
-  chipOn: { backgroundColor: '#1f5fbf', borderColor: '#1f5fbf' }, chipTxt: { color: '#222' }, chipTxtOn: { color: '#fff' },
-  btn: { backgroundColor: '#1f5fbf', padding: 14, borderRadius: 10, alignItems: 'center', marginTop: 20 }, btnTxt: { color: '#fff', fontWeight: '700' },
+  chip: { borderWidth: 1, borderColor: '#C9A227', borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: '#fff' },
+  chipOn: { backgroundColor: '#7B1E2B', borderColor: '#FFC72C' }, chipTxt: { color: '#2A1B1B' }, chipTxtOn: { color: '#fff' },
+  btn: { backgroundColor: '#7B1E2B', padding: 14, borderRadius: 10, alignItems: 'center', marginTop: 20, borderBottomWidth: 4, borderBottomColor: '#FFC72C' }, btnTxt: { color: '#fff', fontWeight: '700' },
   banner: { padding: 10, borderRadius: 8, marginBottom: 8, color: '#fff', fontWeight: '600' }, bad: { backgroundColor: '#c0392b' }, ok: { backgroundColor: '#1e8449' },
 });
 
 export default function App() {
   const [tab, setTab] = useState('reg');
-  const Tab = ({ id, label }) => (
-    <TouchableOpacity style={{ flex: 1, padding: 14, alignItems: 'center', backgroundColor: tab === id ? '#1f5fbf' : '#dde' }} onPress={() => setTab(id)}>
-      <Text style={{ color: tab === id ? '#fff' : '#222', fontWeight: '700' }}>{label}</Text>
-    </TouchableOpacity>
-  );
+  const screen = tab === 'reg' ? <RegisterScreen /> : tab === 'scan' ? <ScanScreen /> : <ActiveScreen />;
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ flex: 1 }}>{tab === 'reg' ? <RegisterScreen /> : <ActiveScreen />}</View>
-      <View style={{ flexDirection: 'row' }}><Tab id="reg" label="Walk-In" /><Tab id="active" label="Active / Time Out" /></View>
+      <View style={{ flex: 1 }}>{screen}</View>
+      <View style={{ flexDirection: 'row' }}>
+        <Tab id="reg" label="Walk-In" tab={tab} setTab={setTab} />
+        <Tab id="scan" label="Scan QR" tab={tab} setTab={setTab} />
+        <Tab id="active" label="Active" tab={tab} setTab={setTab} />
+      </View>
     </View>
   );
 }

@@ -28,7 +28,7 @@ export default function ActiveScreen() {
       <Text style={s.h1}>Active Visitors ({rows.length})</Text>
       {msg ? <Text style={s.err}>{msg}</Text> : null}
       <FlatList data={rows} keyExtractor={l => String(l.log_id)}
-        refreshControl={<RefreshControl refreshing={busy} onRefresh={load} />}
+        refreshControl={<RefreshControl refreshing={busy} onRefresh={load} tintColor="#7B1E2B" colors={['#7B1E2B']} />}
         ListEmptyComponent={<Text>No active visitors.</Text>}
         renderItem={({ item: l }) => (
           <View style={s.card}>
@@ -45,9 +45,9 @@ export default function ActiveScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#f6f7f9', padding: 16, paddingTop: 40 },
-  h1: { fontSize: 22, fontWeight: '700', marginBottom: 12 }, err: { color: '#c0392b', marginBottom: 8 },
-  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 8, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#ddd' },
-  name: { fontWeight: '700' }, small: { color: '#666', fontSize: 12 },
-  btn: { backgroundColor: '#1f5fbf', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8 }, btnTxt: { color: '#fff', fontWeight: '600' },
+  root: { flex: 1, backgroundColor: '#FFFBF0', padding: 16, paddingTop: 60 },
+  h1: { fontSize: 22, fontWeight: '700', marginBottom: 12, color: '#7B1E2B' }, err: { color: '#c0392b', marginBottom: 8 },
+  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderRadius: 8, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#E3D6B8', borderLeftWidth: 5, borderLeftColor: '#FFC72C' },
+  name: { fontWeight: '700', color: '#7B1E2B' }, small: { color: '#666', fontSize: 12 },
+  btn: { backgroundColor: '#7B1E2B', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8 }, btnTxt: { color: '#fff', fontWeight: '600' },
 });
