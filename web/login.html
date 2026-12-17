@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff login</title><link rel="stylesheet" href="css/style.css">
+<style>form{max-width:360px;margin:12vh auto;display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}input{font-size:1rem}</style></head>
+<body>
+<form id="f" novalidate>
+  <h1>Security staff login</h1>
+  <label>Username <input id="u" autocomplete="username" required></label>
+  <label>Password <input id="p" type="password" autocomplete="current-password" required></label>
+  <button id="go">Log in</button>
+  <div id="msg" role="alert"></div>
+</form>
+<script src="js/auth.js"></script>
+<script>
+const BASE = 'http://localhost/group5-visitor-system/api'; // same as BASE in api.js
+const $ = id => document.getElementById(id);
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const username = $('u').value.trim(), password = $('p').value;
+  if (!username || !password) { $('msg').className = 'err'; return $('msg').textContent = 'Enter your username and password.'; }
+  $('go').disabled = true; $('msg').textContent = '';
+  try {
+    const r = await fetch(BASE + '/login.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Login failed (' + r.status + ')');
+    Auth.save(j); location.replace('index.html');
+  } catch (err) { $('msg').className = 'err'; $('msg').textContent = err instanceof TypeError ? 'Cannot reach the server.' : err.message; }
+  $('go').disabled = false;
+});
+</script></body></html>
